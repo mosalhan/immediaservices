@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Immedia — Digital studio, London</title>
+<meta name="description" content="Immedia is a small London studio offering website design, development, SEO, GEO and digital marketing — white-label for agencies, direct for SMEs. Taking on new clients.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #17181A;
+    --grey: #6E7378;
+    --hairline: #E9EAEC;
+    --red: #C8102E;
+    --white: #FFFFFF;
+    --measure: 68rem;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--white);
+    color: var(--ink);
+    font-family: "Archivo", system-ui, sans-serif;
+    font-variation-settings: "wdth" 100;
+    font-size: 1.0625rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; text-decoration: none; }
+
+  .wrap {
+    max-width: var(--measure);
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  .mono {
+    font-family: "Spline Sans Mono", ui-monospace, monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--grey);
+  }
+
+  /* ---------- Nav ---------- */
+  header {
+    border-bottom: 1px solid var(--hairline);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 1.4rem;
+    padding-bottom: 1.4rem;
+  }
+  .wordmark {
+    font-variation-settings: "wdth" 125;
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.01em;
+  }
+  .wordmark span { color: var(--red); }
+  .nav a.contact:hover { color: var(--red); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    padding-top: clamp(4rem, 10vw, 8rem);
+    padding-bottom: clamp(4rem, 10vw, 7rem);
+  }
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 2.2rem;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--red);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(200, 16, 46, 0.35); }
+    50%      { box-shadow: 0 0 0 7px rgba(200, 16, 46, 0); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .dot { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+  h1 {
+    font-variation-settings: "wdth" 118;
+    font-weight: 640;
+    font-size: clamp(2.2rem, 5.6vw, 4.4rem);
+    line-height: 1.04;
+    letter-spacing: -0.015em;
+    max-width: 18ch;
+  }
+  .hero p {
+    margin-top: 1.8rem;
+    max-width: 46ch;
+    color: var(--grey);
+    font-size: 1.125rem;
+  }
+  .hero p strong { color: var(--ink); font-weight: 560; }
+
+  /* ---------- Split: two audiences ---------- */
+  .split {
+    border-top: 1px solid var(--hairline);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .split > div {
+    padding: 3rem 0 3.5rem;
+  }
+  .split > div:first-child { border-right: 1px solid var(--hairline); padding-right: 3rem; }
+  .split > div:last-child { padding-left: 3rem; }
+  .split h2 {
+    font-variation-settings: "wdth" 118;
+    font-weight: 620;
+    font-size: 1.4rem;
+    margin: 0.9rem 0 0.8rem;
+    letter-spacing: -0.01em;
+  }
+  .split p { color: var(--grey); max-width: 42ch; }
+
+  /* ---------- Services index ---------- */
+  .services { padding: clamp(3.5rem, 8vw, 6rem) 0 1rem; }
+  .services > .mono { display: block; margin-bottom: 1.2rem; }
+  .service {
+    display: grid;
+    grid-template-columns: minmax(11rem, 16rem) 1fr;
+    gap: 1rem 2rem;
+    padding: 1.4rem 0;
+    border-top: 1px solid var(--hairline);
+  }
+  .service:last-of-type { border-bottom: 1px solid var(--hairline); }
+  .service h3 {
+    font-variation-settings: "wdth" 118;
+    font-weight: 600;
+    font-size: 1.2rem;
+    letter-spacing: -0.01em;
+  }
+  .service p { color: var(--grey); max-width: 56ch; }
+  .service abbr { text-decoration: none; }
+
+  /* ---------- London note ---------- */
+  .london {
+    padding: clamp(4rem, 9vw, 6.5rem) 0;
+    text-align: center;
+  }
+  .london p {
+    font-variation-settings: "wdth" 112;
+    font-weight: 480;
+    font-size: clamp(1.2rem, 2.6vw, 1.7rem);
+    line-height: 1.4;
+    max-width: 34ch;
+    margin: 0 auto;
+    letter-spacing: -0.01em;
+  }
+  .london .mono { display: block; margin-top: 1.4rem; }
+
+  /* ---------- CTA footer ---------- */
+  footer {
+    border-top: 1px solid var(--hairline);
+    padding: clamp(3.5rem, 8vw, 5.5rem) 0 2.5rem;
+  }
+  .cta h2 {
+    font-variation-settings: "wdth" 118;
+    font-weight: 640;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    letter-spacing: -0.015em;
+    max-width: 22ch;
+  }
+  .cta a.mail {
+    display: inline-block;
+    margin-top: 1.6rem;
+    font-size: 1.2rem;
+    font-weight: 540;
+    border-bottom: 2px solid var(--ink);
+    padding-bottom: 0.15rem;
+    transition: color 120ms ease, border-color 120ms ease;
+  }
+  .cta a.mail:hover,
+  .cta a.mail:focus-visible { color: var(--red); border-color: var(--red); }
+  .foot-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 4.5rem;
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+  }
+
+  /* ---------- Mobile ---------- */
+  @media (max-width: 44rem) {
+    .split { grid-template-columns: 1fr; }
+    .split > div:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--hairline); }
+    .split > div:last-child { padding-left: 0; }
+    .service { grid-template-columns: 1fr; gap: 0.4rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="wordmark" href="#">IMMEDIA<span>.</span></a>
+    <a class="contact mono" href="mailto:hello@immediaservices.com">hello@immediaservices.com</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <p class="status"><span class="dot" aria-hidden="true"></span><span class="mono">Taking on new clients</span></p>
+    <h1>The quiet studio behind good agencies.</h1>
+    <p>Immedia is a small London studio. Digital agencies bring us in as a <strong>white-label partner</strong> to design, build and rank the work that ships under their name — and small and medium businesses come to us <strong>directly</strong> for the same craft, without the agency mark-up.</p>
+  </section>
+
+  <section class="split wrap" aria-label="Who we work with">
+    <div>
+      <span class="mono">For agencies</span>
+      <h2>Your name on the work</h2>
+      <p>Overflow builds, specialist SEO, or a full delivery team behind your pitch. We stay invisible, hit your deadlines, and never approach your clients. NDAs welcome.</p>
+    </div>
+    <div>
+      <span class="mono">For SMEs</span>
+      <h2>Senior people, small team</h2>
+      <p>You talk to the people doing the work. No account layers, no juniors learning on your budget — a website and marketing that actually earn their keep.</p>
+    </div>
+  </section>
+
+  <section class="services wrap" aria-label="Services">
+    <span class="mono">What we do</span>
+    <div class="service">
+      <h3>Website design</h3>
+      <p>Interfaces designed around what your customers need to do — not around a template.</p>
+    </div>
+    <div class="service">
+      <h3>Website development</h3>
+      <p>Fast, accessible, maintainable builds. From marketing sites to e-commerce and web apps.</p>
+    </div>
+    <div class="service">
+      <h3>SEO</h3>
+      <p>Technical foundations and content strategy that compound — rankings you keep, not rent.</p>
+    </div>
+    <div class="service">
+      <h3>GEO</h3>
+      <p>Generative engine optimisation: making sure your business is what ChatGPT, Claude and Google's AI answers recommend when your customers ask.</p>
+    </div>
+    <div class="service">
+      <h3>Digital marketing</h3>
+      <p>Paid search, paid social and email — run to a number, reported without the fog.</p>
+    </div>
+  </section>
+
+  <section class="london wrap">
+    <p>A boutique studio, deliberately small. Based in London, working with agencies and businesses across the UK and beyond.</p>
+    <span class="mono">London, UK · Est. small on purpose</span>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap cta">
+    <h2>We have room for a few new clients this quarter.</h2>
+    <a class="mail" href="mailto:hello@immediaservices.com">hello@immediaservices.com</a>
+    <div class="foot-row">
+      <span class="mono">© 2026 Immedia Services</span>
+      <span class="mono">Website design · Development · SEO · GEO · Marketing</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
