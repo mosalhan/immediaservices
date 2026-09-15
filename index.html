@@ -3,210 +3,230 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Immedia — Digital studio, London</title>
-<meta name="description" content="Immedia is a small London studio offering website design, development, SEO, GEO and digital marketing — white-label for agencies, direct for SMEs. Taking on new clients.">
+<title>IM Media Digital Services — Digital studio, London</title>
+<meta name="description" content="IM Media Digital Services is a London boutique studio offering website design, development, SEO, GEO and digital marketing — white-label for agencies, direct for SMEs. Taking on new clients.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..800&family=Spline+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
+  /* shadcn/ui design tokens (light, neutral) */
   :root {
-    --ink: #17181A;
-    --grey: #6E7378;
-    --hairline: #E9EAEC;
-    --red: #C8102E;
-    --white: #FFFFFF;
-    --measure: 68rem;
+    --background: hsl(0 0% 100%);
+    --foreground: hsl(240 10% 3.9%);
+    --muted: hsl(240 4.8% 95.9%);
+    --muted-foreground: hsl(240 3.8% 46.1%);
+    --card: hsl(0 0% 100%);
+    --border: hsl(240 5.9% 90%);
+    --primary: hsl(240 5.9% 10%);
+    --primary-foreground: hsl(0 0% 98%);
+    --accent: hsl(346 84% 46%); /* London postbox red */
+    --radius: 0.75rem;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
+    --shadow-lg: 0 20px 40px -12px rgb(0 0 0 / 0.15);
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
 
   body {
-    background: var(--white);
-    color: var(--ink);
-    font-family: "Archivo", system-ui, sans-serif;
-    font-variation-settings: "wdth" 100;
-    font-size: 1.0625rem;
-    line-height: 1.55;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: "Geist", system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
   a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
 
-  .wrap {
-    max-width: var(--measure);
-    margin: 0 auto;
-    padding: 0 1.5rem;
-  }
+  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
 
   .mono {
-    font-family: "Spline Sans Mono", ui-monospace, monospace;
+    font-family: "Geist Mono", ui-monospace, monospace;
     font-size: 0.75rem;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
-    color: var(--grey);
+    color: var(--muted-foreground);
   }
 
-  /* ---------- Nav ---------- */
-  header {
-    border-bottom: 1px solid var(--hairline);
-  }
-  .nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding-top: 1.4rem;
-    padding-bottom: 1.4rem;
-  }
-  .wordmark {
-    font-variation-settings: "wdth" 125;
-    font-weight: 700;
-    font-size: 1.05rem;
-    letter-spacing: 0.01em;
-  }
-  .wordmark span { color: var(--red); }
-  .nav a.contact:hover { color: var(--red); }
+  .icon { width: 1.25rem; height: 1.25rem; stroke-width: 1.75; flex-shrink: 0; }
 
-  /* ---------- Hero ---------- */
-  .hero {
-    padding-top: clamp(4rem, 10vw, 8rem);
-    padding-bottom: clamp(4rem, 10vw, 7rem);
-  }
-  .status {
+  /* ---------- shadcn-style primitives ---------- */
+  .btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 2.2rem;
+    gap: 0.5rem;
+    font-weight: 500;
+    font-size: 0.9375rem;
+    padding: 0.65rem 1.25rem;
+    border-radius: calc(var(--radius) - 0.15rem);
+    border: 1px solid transparent;
+    transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+    cursor: pointer;
+  }
+  .btn .icon { width: 1rem; height: 1rem; }
+  .btn-primary { background: var(--primary); color: var(--primary-foreground); }
+  .btn-primary:hover { background: hsl(240 5.9% 22%); }
+  .btn-outline { background: var(--background); border-color: var(--border); }
+  .btn-outline:hover { background: var(--muted); }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    padding: 0.3rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--background);
+    box-shadow: var(--shadow-sm);
   }
   .dot {
-    width: 8px; height: 8px;
-    border-radius: 50%;
-    background: var(--red);
+    width: 7px; height: 7px; border-radius: 50%;
+    background: var(--accent);
     animation: pulse 2.4s ease-in-out infinite;
   }
   @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 0 rgba(200, 16, 46, 0.35); }
-    50%      { box-shadow: 0 0 0 7px rgba(200, 16, 46, 0); }
+    0%, 100% { box-shadow: 0 0 0 0 hsl(346 84% 46% / 0.35); }
+    50%      { box-shadow: 0 0 0 6px hsl(346 84% 46% / 0); }
   }
   @media (prefers-reduced-motion: reduce) {
     .dot { animation: none; }
     html { scroll-behavior: auto; }
   }
-  h1 {
-    font-variation-settings: "wdth" 118;
-    font-weight: 640;
-    font-size: clamp(2.2rem, 5.6vw, 4.4rem);
-    line-height: 1.04;
-    letter-spacing: -0.015em;
-    max-width: 18ch;
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-sm);
+    padding: 1.75rem;
+    transition: box-shadow 160ms ease, transform 160ms ease;
   }
-  .hero p {
-    margin-top: 1.8rem;
-    max-width: 46ch;
-    color: var(--grey);
+  .card:hover { box-shadow: var(--shadow-md); }
+
+  .icon-tile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem; height: 2.75rem;
+    border-radius: calc(var(--radius) - 0.15rem);
+    background: var(--muted);
+    margin-bottom: 1.1rem;
+  }
+
+  /* ---------- Nav ---------- */
+  header {
+    position: sticky; top: 0; z-index: 20;
+    background: hsl(0 0% 100% / 0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-top: 0.9rem; padding-bottom: 0.9rem;
+  }
+  .brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 650; letter-spacing: -0.01em; }
+  .brand-mark {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 2rem; height: 2rem;
+    border-radius: 0.5rem;
+    background: var(--primary); color: var(--primary-foreground);
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em;
+  }
+  .nav-links { display: flex; align-items: center; gap: 1.75rem; font-size: 0.9375rem; color: var(--muted-foreground); }
+  .nav-links a:hover { color: var(--foreground); }
+  @media (max-width: 44rem) { .nav-links a:not(.btn) { display: none; } }
+
+  /* ---------- Hero ---------- */
+  .hero { padding: clamp(3.5rem, 8vw, 6.5rem) 0 0; text-align: center; }
+  .hero .badge { margin-bottom: 1.75rem; }
+  h1 {
+    font-size: clamp(2.4rem, 5.5vw, 4rem);
+    font-weight: 700;
+    line-height: 1.06;
+    letter-spacing: -0.03em;
+    max-width: 21ch;
+    margin: 0 auto;
+  }
+  h1 em { font-style: normal; color: var(--accent); }
+  .hero > .wrap > p {
+    margin: 1.5rem auto 0;
+    max-width: 52ch;
+    color: var(--muted-foreground);
     font-size: 1.125rem;
   }
-  .hero p strong { color: var(--ink); font-weight: 560; }
+  .hero-actions { display: flex; justify-content: center; gap: 0.75rem; margin-top: 2rem; flex-wrap: wrap; }
+  .hero-img {
+    margin-top: clamp(3rem, 6vw, 4.5rem);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+  }
+  .hero-img img { width: 100%; height: clamp(16rem, 40vw, 28rem); object-fit: cover; }
 
-  /* ---------- Split: two audiences ---------- */
-  .split {
-    border-top: 1px solid var(--hairline);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-  }
-  .split > div {
-    padding: 3rem 0 3.5rem;
-  }
-  .split > div:first-child { border-right: 1px solid var(--hairline); padding-right: 3rem; }
-  .split > div:last-child { padding-left: 3rem; }
-  .split h2 {
-    font-variation-settings: "wdth" 118;
-    font-weight: 620;
-    font-size: 1.4rem;
-    margin: 0.9rem 0 0.8rem;
-    letter-spacing: -0.01em;
-  }
-  .split p { color: var(--grey); max-width: 42ch; }
+  /* ---------- Sections ---------- */
+  section { padding: clamp(3.5rem, 8vw, 6rem) 0 0; }
+  .section-head { max-width: 40rem; margin-bottom: 2.25rem; }
+  .section-head .mono { display: block; margin-bottom: 0.75rem; }
+  h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; }
+  .section-head p { margin-top: 0.75rem; color: var(--muted-foreground); }
 
-  /* ---------- Services index ---------- */
-  .services { padding: clamp(3.5rem, 8vw, 6rem) 0 1rem; }
-  .services > .mono { display: block; margin-bottom: 1.2rem; }
-  .service {
-    display: grid;
-    grid-template-columns: minmax(11rem, 16rem) 1fr;
-    gap: 1rem 2rem;
-    padding: 1.4rem 0;
-    border-top: 1px solid var(--hairline);
-  }
-  .service:last-of-type { border-bottom: 1px solid var(--hairline); }
-  .service h3 {
-    font-variation-settings: "wdth" 118;
-    font-weight: 600;
-    font-size: 1.2rem;
-    letter-spacing: -0.01em;
-  }
-  .service p { color: var(--grey); max-width: 56ch; }
-  .service abbr { text-decoration: none; }
+  /* Audiences */
+  .audiences { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .audiences h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 0.5rem; }
+  .audiences p { color: var(--muted-foreground); font-size: 0.9688rem; }
+  .audiences ul { list-style: none; margin-top: 1.1rem; display: grid; gap: 0.55rem; }
+  .audiences li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.9375rem; color: var(--muted-foreground); }
+  .audiences li .icon { width: 1.05rem; height: 1.05rem; color: var(--accent); margin-top: 0.2rem; }
 
-  /* ---------- London note ---------- */
-  .london {
-    padding: clamp(4rem, 9vw, 6.5rem) 0;
+  /* Services */
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .services-grid h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 0.4rem; }
+  .services-grid p { color: var(--muted-foreground); font-size: 0.9375rem; }
+
+  /* London */
+  .london-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+  .london-img { border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow-md); overflow: hidden; }
+  .london-img img { width: 100%; height: clamp(14rem, 30vw, 22rem); object-fit: cover; }
+  .london-copy .mono { display: block; margin-bottom: 0.75rem; }
+  .london-copy p { margin-top: 0.9rem; color: var(--muted-foreground); }
+  .london-copy .meta { display: flex; gap: 1.5rem; margin-top: 1.5rem; flex-wrap: wrap; }
+  .london-copy .meta span { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--muted-foreground); }
+  .london-copy .meta .icon { width: 1rem; height: 1rem; }
+
+  /* CTA */
+  .cta-card {
     text-align: center;
+    padding: clamp(2.5rem, 6vw, 4.5rem) 2rem;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    border: none;
   }
-  .london p {
-    font-variation-settings: "wdth" 112;
-    font-weight: 480;
-    font-size: clamp(1.2rem, 2.6vw, 1.7rem);
-    line-height: 1.4;
-    max-width: 34ch;
-    margin: 0 auto;
-    letter-spacing: -0.01em;
-  }
-  .london .mono { display: block; margin-top: 1.4rem; }
+  .cta-card:hover { box-shadow: var(--shadow-sm); }
+  .cta-card h2 { max-width: 24ch; margin: 0 auto; }
+  .cta-card p { margin: 1rem auto 0; max-width: 46ch; color: hsl(0 0% 80%); }
+  .cta-card .btn { margin-top: 1.75rem; background: var(--background); color: var(--foreground); }
+  .cta-card .btn:hover { background: hsl(0 0% 90%); }
 
-  /* ---------- CTA footer ---------- */
-  footer {
-    border-top: 1px solid var(--hairline);
-    padding: clamp(3.5rem, 8vw, 5.5rem) 0 2.5rem;
-  }
-  .cta h2 {
-    font-variation-settings: "wdth" 118;
-    font-weight: 640;
-    font-size: clamp(1.8rem, 4vw, 2.8rem);
-    letter-spacing: -0.015em;
-    max-width: 22ch;
-  }
-  .cta a.mail {
-    display: inline-block;
-    margin-top: 1.6rem;
-    font-size: 1.2rem;
-    font-weight: 540;
-    border-bottom: 2px solid var(--ink);
-    padding-bottom: 0.15rem;
-    transition: color 120ms ease, border-color 120ms ease;
-  }
-  .cta a.mail:hover,
-  .cta a.mail:focus-visible { color: var(--red); border-color: var(--red); }
-  .foot-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    margin-top: 4.5rem;
+  /* Footer */
+  footer { border-top: 1px solid var(--border); margin-top: clamp(3.5rem, 8vw, 6rem); }
+  .foot {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 1rem; flex-wrap: wrap;
+    padding-top: 2rem; padding-bottom: 2rem;
   }
 
-  a:focus-visible {
-    outline: 2px solid var(--red);
-    outline-offset: 3px;
-  }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-  /* ---------- Mobile ---------- */
-  @media (max-width: 44rem) {
-    .split { grid-template-columns: 1fr; }
-    .split > div:first-child { border-right: none; padding-right: 0; border-bottom: 1px solid var(--hairline); }
-    .split > div:last-child { padding-left: 0; }
-    .service { grid-template-columns: 1fr; gap: 0.4rem; }
+  @media (max-width: 52rem) {
+    .services-grid { grid-template-columns: 1fr; }
+    .audiences { grid-template-columns: 1fr; }
+    .london-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -214,71 +234,142 @@
 
 <header>
   <div class="wrap nav">
-    <a class="wordmark" href="#">IMMEDIA<span>.</span></a>
-    <a class="contact mono" href="mailto:hello@immediaservices.com">hello@immediaservices.com</a>
+    <a class="brand" href="#"><span class="brand-mark">IM</span>IM Media Digital Services</a>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#agencies">For agencies</a>
+      <a href="#about">About</a>
+      <a class="btn btn-primary" href="mailto:hello@immediaservices.com"><i data-lucide="mail" class="icon"></i>Get in touch</a>
+    </nav>
   </div>
 </header>
 
 <main>
-  <section class="hero wrap">
-    <p class="status"><span class="dot" aria-hidden="true"></span><span class="mono">Taking on new clients</span></p>
-    <h1>The quiet studio behind good agencies.</h1>
-    <p>Immedia is a small London studio. Digital agencies bring us in as a <strong>white-label partner</strong> to design, build and rank the work that ships under their name — and small and medium businesses come to us <strong>directly</strong> for the same craft, without the agency mark-up.</p>
-  </section>
-
-  <section class="split wrap" aria-label="Who we work with">
-    <div>
-      <span class="mono">For agencies</span>
-      <h2>Your name on the work</h2>
-      <p>Overflow builds, specialist SEO, or a full delivery team behind your pitch. We stay invisible, hit your deadlines, and never approach your clients. NDAs welcome.</p>
-    </div>
-    <div>
-      <span class="mono">For SMEs</span>
-      <h2>Senior people, small team</h2>
-      <p>You talk to the people doing the work. No account layers, no juniors learning on your budget — a website and marketing that actually earn their keep.</p>
+  <section class="hero">
+    <div class="wrap">
+      <span class="badge"><span class="dot" aria-hidden="true"></span>Taking on new clients</span>
+      <h1>The quiet studio behind <em>good agencies</em> and growing businesses.</h1>
+      <p>IM Media Digital Services is a boutique London studio. Agencies bring us in as a white-label partner to design, build and rank work that ships under their name — and SMEs come to us directly for the same senior craft.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="mailto:hello@immediaservices.com"><i data-lucide="arrow-right" class="icon"></i>Start a project</a>
+        <a class="btn btn-outline" href="#services">See what we do</a>
+      </div>
+      <div class="hero-img">
+        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80" alt="A small team collaborating around laptops in a bright studio" loading="eager">
+      </div>
     </div>
   </section>
 
-  <section class="services wrap" aria-label="Services">
-    <span class="mono">What we do</span>
-    <div class="service">
-      <h3>Website design</h3>
-      <p>Interfaces designed around what your customers need to do — not around a template.</p>
-    </div>
-    <div class="service">
-      <h3>Website development</h3>
-      <p>Fast, accessible, maintainable builds. From marketing sites to e-commerce and web apps.</p>
-    </div>
-    <div class="service">
-      <h3>SEO</h3>
-      <p>Technical foundations and content strategy that compound — rankings you keep, not rent.</p>
-    </div>
-    <div class="service">
-      <h3>GEO</h3>
-      <p>Generative engine optimisation: making sure your business is what ChatGPT, Claude and Google's AI answers recommend when your customers ask.</p>
-    </div>
-    <div class="service">
-      <h3>Digital marketing</h3>
-      <p>Paid search, paid social and email — run to a number, reported without the fog.</p>
+  <section id="agencies">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="mono">Who we work with</span>
+        <h2>Two ways in. One standard of work.</h2>
+      </div>
+      <div class="audiences">
+        <div class="card">
+          <span class="icon-tile"><i data-lucide="handshake" class="icon"></i></span>
+          <h3>For digital agencies</h3>
+          <p>Overflow builds, specialist SEO, or a full delivery team behind your pitch — under your brand, on your deadlines.</p>
+          <ul>
+            <li><i data-lucide="check" class="icon"></i>White-label: your name on everything we ship</li>
+            <li><i data-lucide="check" class="icon"></i>We never approach your clients — NDAs welcome</li>
+            <li><i data-lucide="check" class="icon"></i>Plug into your PM tools and processes</li>
+          </ul>
+        </div>
+        <div class="card">
+          <span class="icon-tile"><i data-lucide="store" class="icon"></i></span>
+          <h3>For small &amp; medium businesses</h3>
+          <p>Work directly with the people doing the work — no account layers, no juniors learning on your budget.</p>
+          <ul>
+            <li><i data-lucide="check" class="icon"></i>Senior designers and developers only</li>
+            <li><i data-lucide="check" class="icon"></i>Boutique attention, honest timelines</li>
+            <li><i data-lucide="check" class="icon"></i>Websites and marketing that earn their keep</li>
+          </ul>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="london wrap">
-    <p>A boutique studio, deliberately small. Based in London, working with agencies and businesses across the UK and beyond.</p>
-    <span class="mono">London, UK · Est. small on purpose</span>
+  <section id="services">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="mono">Services</span>
+        <h2>Everything a modern web presence needs.</h2>
+        <p>Five disciplines, one team — take one or the full stack.</p>
+      </div>
+      <div class="services-grid">
+        <div class="card">
+          <span class="icon-tile"><i data-lucide="pen-tool" class="icon"></i></span>
+          <h3>Website design</h3>
+          <p>Interfaces designed around what your customers need to do — not around a template.</p>
+        </div>
+        <div class="card">
+          <span class="icon-tile"><i data-lucide="code-xml" class="icon"></i></span>
+          <h3>Website development</h3>
+          <p>Fast, accessible, maintainable builds — from marketing sites to e-commerce and web apps.</p>
+        </div>
+        <div class="card">
+          <span class="icon-tile"><i data-lucide="search" class="icon"></i></span>
+          <h3>SEO</h3>
+          <p>Technical foundations and content strategy that compound — rankings you keep, not rent.</p>
+        </div>
+        <div class="card">
+          <span class="icon-tile"><i data-lucide="sparkles" class="icon"></i></span>
+          <h3>GEO</h3>
+          <p>Generative engine optimisation: being the business AI assistants recommend when customers ask.</p>
+        </div>
+        <div class="card">
+          <span class="icon-tile"><i data-lucide="megaphone" class="icon"></i></span>
+          <h3>Digital marketing</h3>
+          <p>Paid search, paid social and email — run to a number, reported without the fog.</p>
+        </div>
+        <div class="card">
+          <span class="icon-tile"><i data-lucide="life-buoy" class="icon"></i></span>
+          <h3>Ongoing support</h3>
+          <p>Retainers for maintenance, iteration and growth once the first version ships.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap london-grid">
+      <div class="london-img">
+        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=80" alt="Westminster and the Thames, London" loading="lazy">
+      </div>
+      <div class="london-copy">
+        <span class="mono">About the studio</span>
+        <h2>Boutique by design. London by choice.</h2>
+        <p>We're a deliberately small studio based in London, working with agencies and businesses across the UK and beyond. Small means every project gets senior attention — and nothing gets lost between departments.</p>
+        <div class="meta">
+          <span><i data-lucide="map-pin" class="icon"></i>London, UK</span>
+          <span><i data-lucide="users" class="icon"></i>Small senior team</span>
+          <span><i data-lucide="globe" class="icon"></i>Clients UK-wide &amp; beyond</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="card cta-card">
+        <h2>We have room for a few new clients this quarter.</h2>
+        <p>Tell us what you're building — or what you need taken off your plate — and we'll reply within one working day.</p>
+        <a class="btn" href="mailto:hello@immediaservices.com"><i data-lucide="mail" class="icon"></i>hello@immediaservices.com</a>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap cta">
-    <h2>We have room for a few new clients this quarter.</h2>
-    <a class="mail" href="mailto:hello@immediaservices.com">hello@immediaservices.com</a>
-    <div class="foot-row">
-      <span class="mono">© 2026 Immedia Services</span>
-      <span class="mono">Website design · Development · SEO · GEO · Marketing</span>
-    </div>
+  <div class="wrap foot">
+    <a class="brand" href="#"><span class="brand-mark">IM</span>IM Media Digital Services</a>
+    <span class="mono">© 2026 · London, UK · Design · Development · SEO · GEO · Marketing</span>
   </div>
 </footer>
 
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<script>lucide.createIcons();</script>
 </body>
 </html>
