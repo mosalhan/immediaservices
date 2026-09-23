@@ -3,8 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IM Media Digital Services — Digital studio, London</title>
-<meta name="description" content="IM Media Digital Services is a London boutique studio offering website design, development, SEO, GEO and digital marketing — white-label for agencies, direct for SMEs. Taking on new clients.">
+<title>IM Media Digital Services | Website and Presentation Design</title>
+<meta name="description" content="Founder-led London studio providing website UX and UI, website redesign, presentation design and white-label support for UK agencies and small businesses.">
+<link rel="canonical" href="https://www.imedia-digitalservices.com/">
+<meta property="og:title" content="IM Media Digital Services | Website and Presentation Design">
+<meta property="og:description" content="A founder-led London digital studio supporting UK agencies and growing businesses with website design, presentation design and flexible white-label delivery.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.imedia-digitalservices.com/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -186,6 +191,7 @@
 
   /* Services */
   .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+  .services-note { margin-top: 1.75rem; max-width: 60ch; color: var(--muted-foreground); font-size: 0.9375rem; }
   .services-grid h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 0.4rem; }
   .services-grid p { color: var(--muted-foreground); font-size: 0.9375rem; }
 
@@ -218,8 +224,15 @@
   .foot {
     display: flex; justify-content: space-between; align-items: center;
     gap: 1rem; flex-wrap: wrap;
-    padding-top: 2rem; padding-bottom: 2rem;
+    padding-top: 2rem; padding-bottom: 1.5rem;
   }
+  .legal {
+    padding-bottom: 2rem;
+    font-size: 0.8125rem;
+    line-height: 1.7;
+    color: var(--muted-foreground);
+  }
+  .legal p + p { margin-top: 0.6rem; }
 
   a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
@@ -239,7 +252,7 @@
       <a href="#services">Services</a>
       <a href="#agencies">For agencies</a>
       <a href="#about">About</a>
-      <a class="btn btn-primary" href="mailto:hello@immediaservices.com"><i data-lucide="mail" class="icon"></i>Get in touch</a>
+      <a class="btn btn-primary" href="mailto:hello@imedia-digitalservices.com"><i data-lucide="mail" class="icon"></i>Get in touch</a>
     </nav>
   </div>
 </header>
@@ -248,14 +261,14 @@
   <section class="hero">
     <div class="wrap">
       <span class="badge"><span class="dot" aria-hidden="true"></span>Taking on new clients</span>
-      <h1>The quiet studio behind <em>good agencies</em> and growing businesses.</h1>
-      <p>IM Media Digital Services is a boutique London studio. Agencies bring us in as a white-label partner to design, build and rank work that ships under their name — and SMEs come to us directly for the same senior craft.</p>
+      <h1>The founder-led studio behind <em>good agencies</em> and growing businesses.</h1>
+      <p>IM Media Digital Services is a boutique London studio specialising in website and presentation design. Digital agencies bring us in as a trusted white-label partner, while sole traders and growing businesses work with us directly for thoughtful, commercially focused digital design.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="mailto:hello@immediaservices.com"><i data-lucide="arrow-right" class="icon"></i>Start a project</a>
+        <a class="btn btn-primary" href="mailto:hello@imedia-digitalservices.com"><i data-lucide="arrow-right" class="icon"></i>Start a project</a>
         <a class="btn btn-outline" href="#services">See what we do</a>
       </div>
       <div class="hero-img">
-        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80" alt="A small team collaborating around laptops in a bright studio" loading="eager">
+        <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1600&q=80" alt="Website and digital presentation design workspace at IM Media Digital Services" loading="eager">
       </div>
     </div>
   </section>
@@ -264,27 +277,27 @@
     <div class="wrap">
       <div class="section-head">
         <span class="mono">Who we work with</span>
-        <h2>Two ways in. One standard of work.</h2>
+        <h2>Two ways to work with us. One standard of care.</h2>
       </div>
       <div class="audiences">
         <div class="card">
           <span class="icon-tile"><i data-lucide="handshake" class="icon"></i></span>
           <h3>For digital agencies</h3>
-          <p>Overflow builds, specialist SEO, or a full delivery team behind your pitch — under your brand, on your deadlines.</p>
+          <p>Flexible white-label design and delivery support for agencies that need additional capacity, specialist input or a trusted partner behind an important project.</p>
           <ul>
-            <li><i data-lucide="check" class="icon"></i>White-label: your name on everything we ship</li>
-            <li><i data-lucide="check" class="icon"></i>We never approach your clients — NDAs welcome</li>
-            <li><i data-lucide="check" class="icon"></i>Plug into your PM tools and processes</li>
+            <li><i data-lucide="check" class="icon"></i>White-label delivery under your agency's name</li>
+            <li><i data-lucide="check" class="icon"></i>Your client relationship remains fully protected</li>
+            <li><i data-lucide="check" class="icon"></i>Flexible support that works with your tools, processes and deadlines</li>
           </ul>
         </div>
         <div class="card">
           <span class="icon-tile"><i data-lucide="store" class="icon"></i></span>
-          <h3>For small &amp; medium businesses</h3>
-          <p>Work directly with the people doing the work — no account layers, no juniors learning on your budget.</p>
+          <h3>For sole traders and growing businesses</h3>
+          <p>Work directly with the founder to create a clearer, more professional website or presentation, without unnecessary account-management layers.</p>
           <ul>
-            <li><i data-lucide="check" class="icon"></i>Senior designers and developers only</li>
-            <li><i data-lucide="check" class="icon"></i>Boutique attention, honest timelines</li>
-            <li><i data-lucide="check" class="icon"></i>Websites and marketing that earn their keep</li>
+            <li><i data-lucide="check" class="icon"></i>Direct access to the person leading the work</li>
+            <li><i data-lucide="check" class="icon"></i>Clear scope, honest timelines and accessible pricing</li>
+            <li><i data-lucide="check" class="icon"></i>Thoughtful design focused on what customers need to do</li>
           </ul>
         </div>
       </div>
@@ -295,41 +308,42 @@
     <div class="wrap">
       <div class="section-head">
         <span class="mono">Services</span>
-        <h2>Everything a modern web presence needs.</h2>
-        <p>Five disciplines, one team — take one or the full stack.</p>
+        <h2>Focused digital design and delivery support.</h2>
+        <p>Choose a focused piece of support or bring IM Media into a wider project as a trusted delivery partner.</p>
       </div>
       <div class="services-grid">
         <div class="card">
           <span class="icon-tile"><i data-lucide="pen-tool" class="icon"></i></span>
-          <h3>Website design</h3>
-          <p>Interfaces designed around what your customers need to do — not around a template.</p>
+          <h3>Website UX and UI design</h3>
+          <p>Customer journeys, page structures, wireframes and responsive interfaces designed around what customers need to understand and do.</p>
+        </div>
+        <div class="card">
+          <span class="icon-tile"><i data-lucide="layout-template" class="icon"></i></span>
+          <h3>Website redesign</h3>
+          <p>Thoughtful redesigns that make existing websites clearer, more credible, easier to use and better aligned with the business.</p>
+        </div>
+        <div class="card">
+          <span class="icon-tile"><i data-lucide="presentation" class="icon"></i></span>
+          <h3>Corporate presentation design</h3>
+          <p>Professionally designed presentations for pitches, leadership teams, customer communications and corporate events, from narrative structure through to the finished deck.</p>
         </div>
         <div class="card">
           <span class="icon-tile"><i data-lucide="code-xml" class="icon"></i></span>
           <h3>Website development</h3>
-          <p>Fast, accessible, maintainable builds — from marketing sites to e-commerce and web apps.</p>
+          <p>Responsive, maintainable website builds delivered directly or with trusted development specialists, depending on the technical requirements of the project.</p>
         </div>
         <div class="card">
-          <span class="icon-tile"><i data-lucide="search" class="icon"></i></span>
-          <h3>SEO</h3>
-          <p>Technical foundations and content strategy that compound — rankings you keep, not rent.</p>
-        </div>
-        <div class="card">
-          <span class="icon-tile"><i data-lucide="sparkles" class="icon"></i></span>
-          <h3>GEO</h3>
-          <p>Generative engine optimisation: being the business AI assistants recommend when customers ask.</p>
-        </div>
-        <div class="card">
-          <span class="icon-tile"><i data-lucide="megaphone" class="icon"></i></span>
-          <h3>Digital marketing</h3>
-          <p>Paid search, paid social and email — run to a number, reported without the fog.</p>
+          <span class="icon-tile"><i data-lucide="handshake" class="icon"></i></span>
+          <h3>White-label agency support</h3>
+          <p>Confidential design and delivery capacity that works under your agency's brand, respects your client relationship and fits into your existing process.</p>
         </div>
         <div class="card">
           <span class="icon-tile"><i data-lucide="life-buoy" class="icon"></i></span>
           <h3>Ongoing support</h3>
-          <p>Retainers for maintenance, iteration and growth once the first version ships.</p>
+          <p>Flexible support for website improvements, presentation updates, design iteration and maintenance after the initial project has been delivered.</p>
         </div>
       </div>
+      <p class="services-note">Some projects require broader support. SEO, GEO and digital marketing expertise can be coordinated through trusted specialists where they form part of a wider website or growth requirement.</p>
     </div>
   </section>
 
@@ -340,12 +354,12 @@
       </div>
       <div class="london-copy">
         <span class="mono">About the studio</span>
-        <h2>Boutique by design. London by choice.</h2>
-        <p>We're a deliberately small studio based in London, working with agencies and businesses across the UK and beyond. Small means every project gets senior attention — and nothing gets lost between departments.</p>
+        <h2>Founder-led. London-based. Built around the work.</h2>
+        <p>IM Media Digital Services is a founder-led studio based in London and working with agencies and businesses across the UK. Every project receives direct senior attention, clear communication and personal accountability from initial conversation through to final delivery. Trusted specialists may be introduced when a project requires additional technical or creative expertise.</p>
         <div class="meta">
-          <span><i data-lucide="map-pin" class="icon"></i>London, UK</span>
-          <span><i data-lucide="users" class="icon"></i>Small senior team</span>
-          <span><i data-lucide="globe" class="icon"></i>Clients UK-wide &amp; beyond</span>
+          <span><i data-lucide="map-pin" class="icon"></i>London, United Kingdom</span>
+          <span><i data-lucide="user" class="icon"></i>Founder-led studio</span>
+          <span><i data-lucide="globe" class="icon"></i>Clients across the UK</span>
         </div>
       </div>
     </div>
@@ -354,9 +368,9 @@
   <section>
     <div class="wrap">
       <div class="card cta-card">
-        <h2>We have room for a few new clients this quarter.</h2>
-        <p>Tell us what you're building — or what you need taken off your plate — and we'll reply within one working day.</p>
-        <a class="btn" href="mailto:hello@immediaservices.com"><i data-lucide="mail" class="icon"></i>hello@immediaservices.com</a>
+        <h2>Have a project or need extra delivery capacity?</h2>
+        <p>Tell us what you are building, improving or trying to take off your team's plate. You will receive a response within one working day.</p>
+        <a class="btn" href="mailto:hello@imedia-digitalservices.com"><i data-lucide="mail" class="icon"></i>hello@imedia-digitalservices.com</a>
       </div>
     </div>
   </section>
@@ -365,11 +379,47 @@
 <footer>
   <div class="wrap foot">
     <a class="brand" href="#"><span class="brand-mark">IM</span>IM Media Digital Services</a>
-    <span class="mono">© 2026 · London, UK · Design · Development · SEO · GEO · Marketing</span>
+    <span class="mono">Website design · Presentation design · White-label support</span>
+  </div>
+  <div class="wrap legal">
+    <p>IM MEDIA DIGITAL SERVICES LTD · Company number 16962123 · Registered in England and Wales<br>
+    Registered office: 20 Wenlock Road, London, England, N1 7GU</p>
+    <p>© 2026 IM Media Digital Services. Website design, presentation design and white-label digital support.</p>
   </div>
 </footer>
 
 <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
 <script>lucide.createIcons();</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "IM Media Digital Services",
+  "legalName": "IM MEDIA DIGITAL SERVICES LTD",
+  "identifier": "Company number 16962123",
+  "founder": {
+    "@type": "Person",
+    "name": "Ismahan Mohamud",
+    "jobTitle": "Founder and Managing Director"
+  },
+  "url": "https://www.imedia-digitalservices.com/",
+  "email": "hello@imedia-digitalservices.com",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "20 Wenlock Road",
+    "addressLocality": "London",
+    "addressCountry": "GB",
+    "postalCode": "N1 7GU"
+  },
+  "areaServed": "United Kingdom",
+  "makesOffer": [
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website UX and UI design" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website redesign" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Corporate presentation design" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "White-label agency support" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website development" } }
+  ]
+}
+</script>
 </body>
 </html>
