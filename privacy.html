@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | IM Media Digital Services Ltd</title>
+<meta name="description" content="How IM Media Digital Services Ltd handles personal data on this website.">
+<link rel="canonical" href="https://www.imedia-digitalservices.com/privacy.html">
+<meta property="og:title" content="IM Media Digital Services Ltd">
+<meta property="og:description" content="A London company that designs, builds and publishes its own consumer mobile apps.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.imedia-digitalservices.com/">
+<meta name="theme-color" content="#EDF0F3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%232447E0'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23EDF0F3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EDF0F3;
+    --ink: #0F1E33;
+    --soft: #4A5A70;
+    --line: #C9D1DB;
+    --cobalt: #2447E0;
+    --sun: #F2C230;
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--cobalt); text-underline-offset: 0.18em; }
+  a:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
+
+  .wrap { width: min(100% - 3rem, 68rem); margin-inline: auto; }
+
+  header { padding-block: 1.75rem; }
+  .name {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+  }
+  .name svg { width: 1.75rem; height: 1.75rem; flex: none; }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: center;
+    padding-block: 4rem 6rem;
+  }
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 6.4vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .lede {
+    margin-top: 1.75rem;
+    max-width: 34rem;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    color: var(--soft);
+  }
+
+  /* A home screen with room left on it: the company's apps, made and still to come. */
+  .screen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.9rem, 2.2vw, 1.5rem);
+    max-width: 23rem;
+    justify-self: end;
+    width: 100%;
+  }
+  .tile {
+    aspect-ratio: 1;
+    border-radius: 24%;
+    border: 2px dashed var(--line);
+  }
+  .tile.made {
+    border: 0;
+    background: var(--cobalt);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 18px 30px -18px rgba(36, 71, 224, 0.75);
+  }
+  .tile.next { border: 0; background: var(--sun); }
+  .tile svg { width: 52%; height: 52%; }
+
+  section { border-top: 1px solid var(--line); padding-block: 4rem; }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 2rem 4rem;
+  }
+  h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  h3 { font-size: 1.0625rem; font-weight: 600; }
+  .items { display: grid; gap: 1.75rem; max-width: 38rem; }
+  .items p { color: var(--soft); margin-top: 0.25rem; }
+  address { font-style: normal; color: var(--soft); }
+  footer a { color: inherit; }
+
+  .status {
+    display: inline-block;
+    margin-top: 0.6rem;
+    padding: 0.15rem 0.7rem;
+    border-radius: 99px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .mail {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.25rem, 3.4vw, 2rem);
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-block: 2.5rem 3.5rem;
+    color: var(--soft);
+    font-size: 0.9375rem;
+  }
+  footer p + p { margin-top: 0.35rem; }
+
+  @media (max-width: 46rem) {
+    .hero { grid-template-columns: 1fr; gap: 3rem; padding-block: 2rem 4rem; }
+    .screen { justify-self: start; max-width: 16rem; }
+    .split { grid-template-columns: 1fr; }
+    section { padding-block: 3rem; }
+  }
+  .prose { max-width: 40rem; padding-block: 2rem 5rem; }
+  .prose h1 { font-size: clamp(2.2rem, 5vw, 3.25rem); }
+  .prose h2 { font-size: 1.375rem; margin-top: 2.5rem; }
+  .prose p { margin-top: 0.75rem; color: var(--soft); }
+  .name a { color: inherit; text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <p class="name">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#2447E0"/><circle cx="32" cy="32" r="11" fill="#EDF0F3"/></svg>
+    <a href="/">IM Media Digital Services Ltd</a>
+  </p>
+</header>
+
+<main class="wrap prose">
+  <h1>Privacy</h1>
+  <p>Last updated 8 December 2026.</p>
+
+  <h2>Who we are</h2>
+  <p>This website is run by IM Media Digital Services Ltd, a company registered in England and Wales with company number 16962123. Our registered office is 20 Wenlock Road, London, N1 7GU. For anything about your personal data, email <a href="mailto:info@imedia-digitalservices.com">info@imedia-digitalservices.com</a>.</p>
+
+  <h2>This website</h2>
+  <p>This website has no accounts and no forms, and its pages set no cookies and load no analytics or advertising scripts.</p>
+  <p>The website is hosted by Vercel and its typefaces are served by Google Fonts. As with any website, those providers receive your IP address and basic browser details when your browser requests the pages and fonts.</p>
+
+  <h2>If you email us</h2>
+  <p>We use your email address and the contents of your message to reply to you and to keep a record of the conversation. Our email is provided by Google Workspace. We do not sell personal data or use it for advertising.</p>
+
+  <h2>Our apps</h2>
+  <p>Each app we publish has its own privacy policy, which explains what that app collects and why.</p>
+
+  <h2>Your rights</h2>
+  <p>Under UK data protection law you can ask us for a copy of the personal data we hold about you, and ask us to correct or delete it. Email us at the address above. If you are unhappy with how we have handled your data, you can complain to the Information Commissioner's Office at ico.org.uk.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>IM MEDIA DIGITAL SERVICES LTD. Company number 16962123. Registered in England and Wales.</p>
+    <p>Registered office: 20 Wenlock Road, London, England, N1 7GU.</p>
+    <p>© 2026 IM Media Digital Services Ltd. <a href="/">Home</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
