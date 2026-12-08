@@ -3,423 +3,235 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IM Media Digital Services | Website and Presentation Design</title>
-<meta name="description" content="Founder-led London studio providing website UX and UI, website redesign, presentation design and white-label support for UK agencies and small businesses.">
+<title>IM Media Digital Services | Mobile apps for everyday life</title>
+<meta name="description" content="IM Media Digital Services Ltd is a London company that designs, builds and publishes its own consumer mobile apps.">
 <link rel="canonical" href="https://www.imedia-digitalservices.com/">
-<meta property="og:title" content="IM Media Digital Services | Website and Presentation Design">
-<meta property="og:description" content="A founder-led London digital studio supporting UK agencies and growing businesses with website design, presentation design and flexible white-label delivery.">
+<meta property="og:title" content="IM Media Digital Services">
+<meta property="og:description" content="A London company that designs, builds and publishes its own consumer mobile apps.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.imedia-digitalservices.com/">
+<meta name="theme-color" content="#EDF0F3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%232447E0'/%3E%3Ccircle cx='32' cy='32' r='11' fill='%23EDF0F3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-  /* shadcn/ui design tokens (light, neutral) */
   :root {
-    --background: hsl(0 0% 100%);
-    --foreground: hsl(240 10% 3.9%);
-    --muted: hsl(240 4.8% 95.9%);
-    --muted-foreground: hsl(240 3.8% 46.1%);
-    --card: hsl(0 0% 100%);
-    --border: hsl(240 5.9% 90%);
-    --primary: hsl(240 5.9% 10%);
-    --primary-foreground: hsl(0 0% 98%);
-    --accent: hsl(346 84% 46%); /* London postbox red */
-    --radius: 0.75rem;
-    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
-    --shadow-lg: 0 20px 40px -12px rgb(0 0 0 / 0.15);
+    --paper: #EDF0F3;
+    --ink: #0F1E33;
+    --soft: #4A5A70;
+    --line: #C9D1DB;
+    --cobalt: #2447E0;
+    --sun: #F2C230;
+    --display: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+    --body: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
 
   body {
-    background: var(--background);
-    color: var(--foreground);
-    font-family: "Geist", system-ui, sans-serif;
-    font-size: 1rem;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 1.0625rem;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
   }
 
-  a { color: inherit; text-decoration: none; }
-  img { max-width: 100%; display: block; }
+  a { color: var(--cobalt); text-underline-offset: 0.18em; }
+  a:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; border-radius: 4px; }
 
-  .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+  .wrap { width: min(100% - 3rem, 68rem); margin-inline: auto; }
 
-  .mono {
-    font-family: "Geist Mono", ui-monospace, monospace;
-    font-size: 0.75rem;
-    letter-spacing: 0.07em;
-    text-transform: uppercase;
-    color: var(--muted-foreground);
-  }
-
-  .icon { width: 1.25rem; height: 1.25rem; stroke-width: 1.75; flex-shrink: 0; }
-
-  /* ---------- shadcn-style primitives ---------- */
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-weight: 500;
-    font-size: 0.9375rem;
-    padding: 0.65rem 1.25rem;
-    border-radius: calc(var(--radius) - 0.15rem);
-    border: 1px solid transparent;
-    transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
-    cursor: pointer;
-  }
-  .btn .icon { width: 1rem; height: 1rem; }
-  .btn-primary { background: var(--primary); color: var(--primary-foreground); }
-  .btn-primary:hover { background: hsl(240 5.9% 22%); }
-  .btn-outline { background: var(--background); border-color: var(--border); }
-  .btn-outline:hover { background: var(--muted); }
-
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.8125rem;
-    font-weight: 500;
-    padding: 0.3rem 0.85rem;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: var(--background);
-    box-shadow: var(--shadow-sm);
-  }
-  .dot {
-    width: 7px; height: 7px; border-radius: 50%;
-    background: var(--accent);
-    animation: pulse 2.4s ease-in-out infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { box-shadow: 0 0 0 0 hsl(346 84% 46% / 0.35); }
-    50%      { box-shadow: 0 0 0 6px hsl(346 84% 46% / 0); }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .dot { animation: none; }
-    html { scroll-behavior: auto; }
-  }
-
-  .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow-sm);
-    padding: 1.75rem;
-    transition: box-shadow 160ms ease, transform 160ms ease;
-  }
-  .card:hover { box-shadow: var(--shadow-md); }
-
-  .icon-tile {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 2.75rem; height: 2.75rem;
-    border-radius: calc(var(--radius) - 0.15rem);
-    background: var(--muted);
-    margin-bottom: 1.1rem;
-  }
-
-  /* ---------- Nav ---------- */
-  header {
-    position: sticky; top: 0; z-index: 20;
-    background: hsl(0 0% 100% / 0.85);
-    backdrop-filter: blur(10px);
-    border-bottom: 1px solid var(--border);
-  }
-  .nav {
-    display: flex; align-items: center; justify-content: space-between;
-    padding-top: 0.9rem; padding-bottom: 0.9rem;
-  }
-  .brand { display: flex; align-items: center; gap: 0.65rem; font-weight: 650; letter-spacing: -0.01em; }
-  .brand-mark {
-    display: inline-flex; align-items: center; justify-content: center;
-    width: 2rem; height: 2rem;
-    border-radius: 0.5rem;
-    background: var(--primary); color: var(--primary-foreground);
-    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.02em;
-  }
-  .nav-links { display: flex; align-items: center; gap: 1.75rem; font-size: 0.9375rem; color: var(--muted-foreground); }
-  .nav-links a:hover { color: var(--foreground); }
-  @media (max-width: 44rem) { .nav-links a:not(.btn) { display: none; } }
-
-  /* ---------- Hero ---------- */
-  .hero { padding: clamp(3.5rem, 8vw, 6.5rem) 0 0; text-align: center; }
-  .hero .badge { margin-bottom: 1.75rem; }
-  h1 {
-    font-size: clamp(2.4rem, 5.5vw, 4rem);
+  header { padding-block: 1.75rem; }
+  .name {
+    font-family: var(--display);
     font-weight: 700;
-    line-height: 1.06;
-    letter-spacing: -0.03em;
-    max-width: 21ch;
-    margin: 0 auto;
-  }
-  h1 em { font-style: normal; color: var(--accent); }
-  .hero > .wrap > p {
-    margin: 1.5rem auto 0;
-    max-width: 52ch;
-    color: var(--muted-foreground);
     font-size: 1.125rem;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
   }
-  .hero-actions { display: flex; justify-content: center; gap: 0.75rem; margin-top: 2rem; flex-wrap: wrap; }
-  .hero-img {
-    margin-top: clamp(3rem, 6vw, 4.5rem);
-    border-radius: var(--radius);
-    border: 1px solid var(--border);
-    box-shadow: var(--shadow-lg);
-    overflow: hidden;
+  .name svg { width: 1.75rem; height: 1.75rem; flex: none; }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 4rem;
+    align-items: center;
+    padding-block: 4rem 6rem;
   }
-  .hero-img img { width: 100%; height: clamp(16rem, 40vw, 28rem); object-fit: cover; }
-
-  /* ---------- Sections ---------- */
-  section { padding: clamp(3.5rem, 8vw, 6rem) 0 0; }
-  .section-head { max-width: 40rem; margin-bottom: 2.25rem; }
-  .section-head .mono { display: block; margin-bottom: 0.75rem; }
-  h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); font-weight: 650; letter-spacing: -0.02em; line-height: 1.15; }
-  .section-head p { margin-top: 0.75rem; color: var(--muted-foreground); }
-
-  /* Audiences */
-  .audiences { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-  .audiences h3 { font-size: 1.2rem; font-weight: 600; letter-spacing: -0.015em; margin-bottom: 0.5rem; }
-  .audiences p { color: var(--muted-foreground); font-size: 0.9688rem; }
-  .audiences ul { list-style: none; margin-top: 1.1rem; display: grid; gap: 0.55rem; }
-  .audiences li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.9375rem; color: var(--muted-foreground); }
-  .audiences li .icon { width: 1.05rem; height: 1.05rem; color: var(--accent); margin-top: 0.2rem; }
-
-  /* Services */
-  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
-  .services-note { margin-top: 1.75rem; max-width: 60ch; color: var(--muted-foreground); font-size: 0.9375rem; }
-  .services-grid h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; margin-bottom: 0.4rem; }
-  .services-grid p { color: var(--muted-foreground); font-size: 0.9375rem; }
-
-  /* London */
-  .london-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
-  .london-img { border-radius: var(--radius); border: 1px solid var(--border); box-shadow: var(--shadow-md); overflow: hidden; }
-  .london-img img { width: 100%; height: clamp(14rem, 30vw, 22rem); object-fit: cover; }
-  .london-copy .mono { display: block; margin-bottom: 0.75rem; }
-  .london-copy p { margin-top: 0.9rem; color: var(--muted-foreground); }
-  .london-copy .meta { display: flex; gap: 1.5rem; margin-top: 1.5rem; flex-wrap: wrap; }
-  .london-copy .meta span { display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.875rem; color: var(--muted-foreground); }
-  .london-copy .meta .icon { width: 1rem; height: 1rem; }
-
-  /* CTA */
-  .cta-card {
-    text-align: center;
-    padding: clamp(2.5rem, 6vw, 4.5rem) 2rem;
-    background: var(--primary);
-    color: var(--primary-foreground);
-    border: none;
+  h1 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: clamp(2.6rem, 6.4vw, 5rem);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
   }
-  .cta-card:hover { box-shadow: var(--shadow-sm); }
-  .cta-card h2 { max-width: 24ch; margin: 0 auto; }
-  .cta-card p { margin: 1rem auto 0; max-width: 46ch; color: hsl(0 0% 80%); }
-  .cta-card .btn { margin-top: 1.75rem; background: var(--background); color: var(--foreground); }
-  .cta-card .btn:hover { background: hsl(0 0% 90%); }
-
-  /* Footer */
-  footer { border-top: 1px solid var(--border); margin-top: clamp(3.5rem, 8vw, 6rem); }
-  .foot {
-    display: flex; justify-content: space-between; align-items: center;
-    gap: 1rem; flex-wrap: wrap;
-    padding-top: 2rem; padding-bottom: 1.5rem;
+  .lede {
+    margin-top: 1.75rem;
+    max-width: 34rem;
+    font-size: 1.25rem;
+    line-height: 1.5;
+    color: var(--soft);
   }
-  .legal {
-    padding-bottom: 2rem;
-    font-size: 0.8125rem;
-    line-height: 1.7;
-    color: var(--muted-foreground);
+
+  /* A home screen with room left on it: the company's apps, made and still to come. */
+  .screen {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(0.9rem, 2.2vw, 1.5rem);
+    max-width: 23rem;
+    justify-self: end;
+    width: 100%;
   }
-  .legal p + p { margin-top: 0.6rem; }
+  .tile {
+    aspect-ratio: 1;
+    border-radius: 24%;
+    border: 2px dashed var(--line);
+  }
+  .tile.made {
+    border: 0;
+    background: var(--cobalt);
+    display: grid;
+    place-items: center;
+    box-shadow: 0 18px 30px -18px rgba(36, 71, 224, 0.75);
+  }
+  .tile.next { border: 0; background: var(--sun); }
+  .tile svg { width: 52%; height: 52%; }
 
-  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  section { border-top: 1px solid var(--line); padding-block: 4rem; }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 2rem 4rem;
+  }
+  h2 {
+    font-family: var(--display);
+    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+  h3 { font-size: 1.0625rem; font-weight: 600; }
+  .items { display: grid; gap: 1.75rem; max-width: 38rem; }
+  .items p { color: var(--soft); margin-top: 0.25rem; }
 
-  @media (max-width: 52rem) {
-    .services-grid { grid-template-columns: 1fr; }
-    .audiences { grid-template-columns: 1fr; }
-    .london-grid { grid-template-columns: 1fr; }
+  .status {
+    display: inline-block;
+    margin-top: 0.6rem;
+    padding: 0.15rem 0.7rem;
+    border-radius: 99px;
+    background: var(--ink);
+    color: var(--paper);
+    font-size: 0.875rem;
+    font-weight: 500;
+  }
+
+  .mail {
+    font-family: var(--display);
+    font-weight: 500;
+    font-size: clamp(1.25rem, 3.4vw, 2rem);
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding-block: 2.5rem 3.5rem;
+    color: var(--soft);
+    font-size: 0.9375rem;
+  }
+  footer p + p { margin-top: 0.35rem; }
+
+  @media (max-width: 46rem) {
+    .hero { grid-template-columns: 1fr; gap: 3rem; padding-block: 2rem 4rem; }
+    .screen { justify-self: start; max-width: 16rem; }
+    .split { grid-template-columns: 1fr; }
+    section { padding-block: 3rem; }
   }
 </style>
 </head>
 <body>
 
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#"><span class="brand-mark">IM</span>IM Media Digital Services</a>
-    <nav class="nav-links">
-      <a href="#services">Services</a>
-      <a href="#agencies">For agencies</a>
-      <a href="#about">About</a>
-      <a class="btn btn-primary" href="mailto:hello@imedia-digitalservices.com"><i data-lucide="mail" class="icon"></i>Get in touch</a>
-    </nav>
-  </div>
+<header class="wrap">
+  <p class="name">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="15" fill="#2447E0"/><circle cx="32" cy="32" r="11" fill="#EDF0F3"/></svg>
+    IM Media Digital Services
+  </p>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="wrap">
-      <span class="badge"><span class="dot" aria-hidden="true"></span>Taking on new clients</span>
-      <h1>The founder-led studio behind <em>good agencies</em> and growing businesses.</h1>
-      <p>IM Media Digital Services is a boutique London studio specialising in website and presentation design. Digital agencies bring us in as a trusted white-label partner, while sole traders and growing businesses work with us directly for thoughtful, commercially focused digital design.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="mailto:hello@imedia-digitalservices.com"><i data-lucide="arrow-right" class="icon"></i>Start a project</a>
-        <a class="btn btn-outline" href="#services">See what we do</a>
+<main class="wrap">
+
+  <div class="hero">
+    <div>
+      <h1>We build mobile apps for everyday life.</h1>
+      <p class="lede">IM Media Digital Services is a London company that designs, builds and publishes its own apps for people to use on their phones and tablets.</p>
+    </div>
+    <div class="screen" aria-hidden="true">
+      <div class="tile made">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#EDF0F3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M12 5v14"/><circle cx="12" cy="12" r="2.6"/></svg>
       </div>
-      <div class="hero-img">
-        <img src="https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=1600&q=80" alt="Website and digital presentation design workspace at IM Media Digital Services" loading="eager">
+      <div class="tile next"></div>
+      <div class="tile"></div>
+      <div class="tile"></div>
+      <div class="tile"></div>
+      <div class="tile"></div>
+    </div>
+  </div>
+
+  <section class="split">
+    <h2>What we do</h2>
+    <div class="items">
+      <div>
+        <h3>Design and build</h3>
+        <p>Each app starts with one job that someone does often and finds awkward. We design and build the whole product ourselves.</p>
+      </div>
+      <div>
+        <h3>Publish and run</h3>
+        <p>We publish our apps under our own name and stay responsible for them: updates, fixes and the service behind them.</p>
+      </div>
+      <div>
+        <h3>Look after the people who use them</h3>
+        <p>We collect as little personal data as an app needs to work, and a person at the company answers support email.</p>
       </div>
     </div>
   </section>
 
-  <section id="agencies">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="mono">Who we work with</span>
-        <h2>Two ways to work with us. One standard of care.</h2>
+  <section class="split">
+    <h2>Our apps</h2>
+    <div class="items">
+      <div>
+        <h3>A coaching companion for grassroots football</h3>
+        <p>Drills, session plans and match-day tools for volunteer coaches, built to work at the side of the pitch without a signal.</p>
+        <span class="status">In beta testing</span>
       </div>
-      <div class="audiences">
-        <div class="card">
-          <span class="icon-tile"><i data-lucide="handshake" class="icon"></i></span>
-          <h3>For digital agencies</h3>
-          <p>Flexible white-label design and delivery support for agencies that need additional capacity, specialist input or a trusted partner behind an important project.</p>
-          <ul>
-            <li><i data-lucide="check" class="icon"></i>White-label delivery under your agency's name</li>
-            <li><i data-lucide="check" class="icon"></i>Your client relationship remains fully protected</li>
-            <li><i data-lucide="check" class="icon"></i>Flexible support that works with your tools, processes and deadlines</li>
-          </ul>
-        </div>
-        <div class="card">
-          <span class="icon-tile"><i data-lucide="store" class="icon"></i></span>
-          <h3>For sole traders and growing businesses</h3>
-          <p>Work directly with the founder to create a clearer, more professional website or presentation, without unnecessary account-management layers.</p>
-          <ul>
-            <li><i data-lucide="check" class="icon"></i>Direct access to the person leading the work</li>
-            <li><i data-lucide="check" class="icon"></i>Clear scope, honest timelines and accessible pricing</li>
-            <li><i data-lucide="check" class="icon"></i>Thoughtful design focused on what customers need to do</li>
-          </ul>
-        </div>
+      <div>
+        <h3>More to come</h3>
+        <p>Further apps are planned. Each one will be listed here when it is ready to test.</p>
       </div>
     </div>
   </section>
 
-  <section id="services">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="mono">Services</span>
-        <h2>Focused digital design and delivery support.</h2>
-        <p>Choose a focused piece of support or bring IM Media into a wider project as a trusted delivery partner.</p>
-      </div>
-      <div class="services-grid">
-        <div class="card">
-          <span class="icon-tile"><i data-lucide="pen-tool" class="icon"></i></span>
-          <h3>Website UX and UI design</h3>
-          <p>Customer journeys, page structures, wireframes and responsive interfaces designed around what customers need to understand and do.</p>
-        </div>
-        <div class="card">
-          <span class="icon-tile"><i data-lucide="layout-template" class="icon"></i></span>
-          <h3>Website redesign</h3>
-          <p>Thoughtful redesigns that make existing websites clearer, more credible, easier to use and better aligned with the business.</p>
-        </div>
-        <div class="card">
-          <span class="icon-tile"><i data-lucide="presentation" class="icon"></i></span>
-          <h3>Corporate presentation design</h3>
-          <p>Professionally designed presentations for pitches, leadership teams, customer communications and corporate events, from narrative structure through to the finished deck.</p>
-        </div>
-        <div class="card">
-          <span class="icon-tile"><i data-lucide="code-xml" class="icon"></i></span>
-          <h3>Website development</h3>
-          <p>Responsive, maintainable website builds delivered directly or with trusted development specialists, depending on the technical requirements of the project.</p>
-        </div>
-        <div class="card">
-          <span class="icon-tile"><i data-lucide="handshake" class="icon"></i></span>
-          <h3>White-label agency support</h3>
-          <p>Confidential design and delivery capacity that works under your agency's brand, respects your client relationship and fits into your existing process.</p>
-        </div>
-        <div class="card">
-          <span class="icon-tile"><i data-lucide="life-buoy" class="icon"></i></span>
-          <h3>Ongoing support</h3>
-          <p>Flexible support for website improvements, presentation updates, design iteration and maintenance after the initial project has been delivered.</p>
-        </div>
-      </div>
-      <p class="services-note">Some projects require broader support. SEO, GEO and digital marketing expertise can be coordinated through trusted specialists where they form part of a wider website or growth requirement.</p>
+  <section class="split">
+    <h2>Contact</h2>
+    <div class="items">
+      <p>For questions about an app, your data or the company, email us.</p>
+      <p class="mail"><a href="mailto:info@imedia-digitalservices.com">info@imedia-digitalservices.com</a></p>
     </div>
   </section>
 
-  <section id="about">
-    <div class="wrap london-grid">
-      <div class="london-img">
-        <img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=80" alt="Westminster and the Thames, London" loading="lazy">
-      </div>
-      <div class="london-copy">
-        <span class="mono">About the studio</span>
-        <h2>Founder-led. London-based. Built around the work.</h2>
-        <p>IM Media Digital Services is a founder-led studio based in London and working with agencies and businesses across the UK. Every project receives direct senior attention, clear communication and personal accountability from initial conversation through to final delivery. Trusted specialists may be introduced when a project requires additional technical or creative expertise.</p>
-        <div class="meta">
-          <span><i data-lucide="map-pin" class="icon"></i>London, United Kingdom</span>
-          <span><i data-lucide="user" class="icon"></i>Founder-led studio</span>
-          <span><i data-lucide="globe" class="icon"></i>Clients across the UK</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="card cta-card">
-        <h2>Have a project or need extra delivery capacity?</h2>
-        <p>Tell us what you are building, improving or trying to take off your team's plate. You will receive a response within one working day.</p>
-        <a class="btn" href="mailto:hello@imedia-digitalservices.com"><i data-lucide="mail" class="icon"></i>hello@imedia-digitalservices.com</a>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <a class="brand" href="#"><span class="brand-mark">IM</span>IM Media Digital Services</a>
-    <span class="mono">Website design · Presentation design · White-label support</span>
-  </div>
-  <div class="wrap legal">
-    <p>IM MEDIA DIGITAL SERVICES LTD · Company number 16962123 · Registered in England and Wales<br>
-    Registered office: 20 Wenlock Road, London, England, N1 7GU</p>
-    <p>© 2026 IM Media Digital Services. Website design, presentation design and white-label digital support.</p>
+  <div class="wrap">
+    <p>IM MEDIA DIGITAL SERVICES LTD. Company number 16962123. Registered in England and Wales.</p>
+    <p>Registered office: 20 Wenlock Road, London, England, N1 7GU.</p>
+    <p>© 2026 IM Media Digital Services Ltd.</p>
   </div>
 </footer>
 
-<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
-<script>lucide.createIcons();</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "name": "IM Media Digital Services",
-  "legalName": "IM MEDIA DIGITAL SERVICES LTD",
-  "identifier": "Company number 16962123",
-  "founder": {
-    "@type": "Person",
-    "name": "Ismahan Mohamud",
-    "jobTitle": "Founder and Managing Director"
-  },
-  "url": "https://www.imedia-digitalservices.com/",
-  "email": "hello@imedia-digitalservices.com",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "20 Wenlock Road",
-    "addressLocality": "London",
-    "addressCountry": "GB",
-    "postalCode": "N1 7GU"
-  },
-  "areaServed": "United Kingdom",
-  "makesOffer": [
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website UX and UI design" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website redesign" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Corporate presentation design" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "White-label agency support" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Website development" } }
-  ]
-}
-</script>
 </body>
 </html>
