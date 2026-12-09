@@ -1,0 +1,494 @@
+/*
+ * Pitchside website. The same rule as the app: the pitch is the only colour.
+ * Everything around it is mist, ink and stone, in the system typeface.
+ */
+:root {
+  --mist: #f5f7f6;
+  --surface: #ffffff;
+  --fill: #e9edea;
+  --hairline: #e4e8e5;
+  --ink: #14201b;
+  --stone: #5c6762;
+  --turf: #2f6f50;
+  --on-ink: #ffffff;
+  --shadow: 0 24px 60px -28px rgb(20 32 27 / 0.45);
+  --gutter: clamp(1.25rem, 5vw, 3.5rem);
+  --measure: 62ch;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --mist: #0e1512;
+    --surface: #172019;
+    --fill: #222d26;
+    --hairline: #2a362e;
+    --ink: #eef2ef;
+    --stone: #9ba7a1;
+    --on-ink: #0e1512;
+    --shadow: 0 24px 60px -28px rgb(0 0 0 / 0.9);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--mist);
+  color: var(--ink);
+  font-family:
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+h1,
+h2 {
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 6.4vw, 4.4rem);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 3.6vw, 2.6rem);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--turf);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.skip {
+  position: absolute;
+  left: var(--gutter);
+  top: -4rem;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--on-ink);
+  border-radius: 12px;
+  z-index: 2;
+}
+
+.skip:focus {
+  top: 0.75rem;
+}
+
+/* Header and footer */
+
+.site-header,
+.site-footer,
+main > section,
+.document {
+  padding-inline: var(--gutter);
+  max-width: 82rem;
+  margin-inline: auto;
+}
+
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.25rem;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 800;
+  font-size: 1.15rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.site-header nav a,
+.site-footer nav a {
+  display: inline-block;
+  padding-block: 0.75rem;
+  color: var(--stone);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.site-header nav a:hover,
+.site-footer nav a:hover {
+  color: var(--ink);
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 2.5rem 3rem;
+  margin-top: clamp(3rem, 8vw, 6rem);
+  border-top: 1px solid var(--hairline);
+  color: var(--stone);
+  font-size: 0.95rem;
+}
+
+.site-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+/* Hero: the words on one side, the drill playing on the other */
+
+.hero {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  padding-block: clamp(1.5rem, 5vw, 4rem) clamp(3rem, 8vw, 6rem);
+}
+
+@media (min-width: 60rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  }
+}
+
+.lede {
+  margin-top: 1.5rem;
+  max-width: 30ch;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  line-height: 1.45;
+  color: var(--stone);
+}
+
+.action {
+  margin-top: 2rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.25rem;
+  padding: 0 1.75rem;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--on-ink);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  text-decoration: none;
+  transition: transform 120ms ease;
+}
+
+a.button:hover {
+  transform: translateY(-1px);
+}
+
+a.button:active {
+  transform: scale(0.98);
+}
+
+.button.is-waiting {
+  background: var(--fill);
+  color: var(--stone);
+}
+
+.note {
+  margin-top: 0.75rem;
+  color: var(--stone);
+  font-size: 0.95rem;
+}
+
+.drill {
+  min-width: 0;
+}
+
+.pitch {
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--turf);
+  box-shadow: var(--shadow);
+  line-height: 0;
+}
+
+.pitch svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pitch text {
+  font-family: inherit;
+  font-weight: 800;
+}
+
+.timeline {
+  display: flex;
+  gap: 6px;
+  margin-top: 1.25rem;
+}
+
+.timeline span {
+  flex: 1 1 0;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--fill);
+  overflow: hidden;
+}
+
+.timeline i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: var(--ink);
+}
+
+.drill figcaption {
+  display: flex;
+  gap: 1.25rem;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.caption-text {
+  min-height: 6.6rem;
+}
+
+.step {
+  color: var(--stone);
+  font-size: 0.95rem;
+}
+
+.phase {
+  font-weight: 700;
+  font-size: 1.2rem;
+  letter-spacing: -0.01em;
+}
+
+.instruction {
+  color: var(--stone);
+  max-width: 44ch;
+}
+
+.play {
+  flex: none;
+  min-width: 5.25rem;
+  min-height: 3rem;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--fill);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* What it does: a plain list, the name of the job on the left, the detail on the right */
+
+.about {
+  padding-block: clamp(2.5rem, 7vw, 5rem);
+}
+
+.features {
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+}
+
+.features > div:last-child {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.features > div {
+  display: grid;
+  gap: 0.35rem 2rem;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--hairline);
+}
+
+@media (min-width: 48rem) {
+  .features > div {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    align-items: baseline;
+  }
+}
+
+.features dt {
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: -0.015em;
+}
+
+.features dd {
+  color: var(--stone);
+  max-width: var(--measure);
+}
+
+.promises {
+  padding-block: clamp(2.5rem, 7vw, 5rem);
+}
+
+.promise-grid {
+  display: grid;
+  gap: 1.5rem 2.5rem;
+  margin-top: clamp(1.5rem, 4vw, 3rem);
+  color: var(--stone);
+}
+
+@media (min-width: 52rem) {
+  .promise-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.promise-grid strong {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--ink);
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
+}
+
+.closing {
+  padding-block: clamp(2.5rem, 7vw, 5rem) 0;
+}
+
+.closing p {
+  margin-block: 1rem 2rem;
+  max-width: 52ch;
+  color: var(--stone);
+}
+
+/* Privacy, terms and support: one readable column */
+
+.document {
+  max-width: 46rem;
+  padding-block: clamp(1.5rem, 5vw, 3.5rem) 0;
+}
+
+.document h1 {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+}
+
+.document .meta {
+  margin-top: 0.75rem;
+  color: var(--stone);
+}
+
+.document h2 {
+  margin-top: 2.75rem;
+  font-size: 1.5rem;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+
+.document h3 {
+  margin-top: 1.75rem;
+  font-size: 1.1rem;
+}
+
+.document p,
+.document ul,
+.document ol,
+.document table {
+  margin-block: 0.9rem 0;
+}
+
+.document ul,
+.document ol {
+  padding-left: 1.25rem;
+}
+
+.document li + li {
+  margin-top: 0.4rem;
+}
+
+.document table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.98rem;
+}
+
+.document th,
+.document td {
+  padding: 0.7rem 0.75rem 0.7rem 0;
+  border-top: 1px solid var(--hairline);
+  text-align: left;
+  vertical-align: top;
+}
+
+.document th {
+  font-weight: 700;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.summary {
+  margin-top: 1.75rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.summary p:first-child {
+  margin-top: 0;
+}
+
+.draft {
+  margin: 0 0 1.5rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 12px;
+  background: var(--fill);
+  font-weight: 600;
+}
+
+.pending {
+  padding: 0.05em 0.3em;
+  border-radius: 4px;
+  background: var(--fill);
+  font-weight: 600;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

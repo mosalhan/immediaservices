@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pitchside: animated football drills for grassroots coaches</title>
+    <meta
+      name="description"
+      content="A coaching app for grassroots football. Every drill moves, so players see the run before they make it. Plan sessions, draw tactics and run training with no signal." />
+    <meta name="theme-color" content="#F5F7F6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E1512" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/pitchside/assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/pitchside/assets/site.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to the content</a>
+<header class="site-header">
+  <a class="wordmark" href="/pitchside/" aria-label="Pitchside, home">
+    <svg viewBox="0 0 28 28" width="28" height="28" aria-hidden="true">
+      <rect x="1" y="1" width="26" height="26" rx="7" fill="#2F6F50" />
+      <path
+        d="M5 14h18M14 9.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"
+        fill="none"
+        stroke="#fff"
+        stroke-opacity=".8"
+        stroke-width="1.3" />
+      <circle cx="19" cy="9" r="2.6" fill="#fff" stroke="#0E1B2A" stroke-width="1" />
+    </svg>
+    <span>Pitchside</span>
+  </a>
+  <nav aria-label="Site">
+    <a href="/pitchside/support/">Support</a>
+  </nav>
+</header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero-copy">
+          <h1>Show the drill.<br />Don&rsquo;t describe&nbsp;it.</h1>
+          <p class="lede">
+            Pitchside is a coaching app for grassroots football. Every drill moves, so your players see the
+            run before they make it.
+          </p>
+          <div class="action">
+            <span class="button is-waiting" aria-disabled="true">Beta opening soon</span>
+            <p class="note">Free while in beta, for iPhone and iPad through TestFlight.</p>
+          </div>
+        </div>
+
+        <figure class="drill" id="drill" aria-labelledby="drill-title">
+          <div
+            class="pitch"
+            id="pitch"
+            role="img"
+            aria-label="An animated drill. A wide player drives inside, the full-back overlaps around the outside, receives the pass and crosses for the striker to finish."></div>
+          <div class="timeline" id="timeline" aria-hidden="true"></div>
+          <figcaption>
+            <div class="caption-text" aria-live="off">
+              <p class="step" id="drill-step">Step 1 of 3</p>
+              <p class="phase" id="drill-title">Overlapping Run</p>
+              <p class="instruction" id="drill-instruction">
+                A real drill from the app, playing as it does on a coach&rsquo;s phone.
+              </p>
+            </div>
+            <button type="button" class="play" id="drill-play" aria-pressed="true">Pause</button>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="about" aria-labelledby="about-title">
+        <h2 id="about-title">What it does on a Tuesday night</h2>
+        <dl class="features">
+          <div>
+            <dt>Find a drill that fits</dt>
+            <dd>
+              More than 300 animated drills, filtered by age group, the number of players who
+              turned up and the time you have. Each one comes with the set-up, coaching points and ways to
+              make it easier or harder.
+            </dd>
+          </div>
+          <div>
+            <dt>Build the session</dt>
+            <dd>
+              Put drills in order, give each one its minutes, and run the session from your phone with a timer
+              that chimes when it is time to move on. Share the plan as a PDF with your assistant.
+            </dd>
+          </div>
+          <div>
+            <dt>Draw the move</dt>
+            <dd>
+              A tactics board that starts from your own team and formation. Draw a run, a pass or a dribble
+              with your finger, press Play, and the counters move.
+            </dd>
+          </div>
+          <div>
+            <dt>Run match day</dt>
+            <dd>
+              A squad list, an attendance register, a team sheet, a substitutions planner that shares out the
+              minutes, and a match clock.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="promises" aria-labelledby="promises-title">
+        <h2 id="promises-title">Made for a field with no signal</h2>
+        <div class="promise-grid">
+          <p>
+            <strong>Everything works offline.</strong> The drills, your sessions and the tactics board are
+            kept on your phone, so a car park with one bar of signal changes nothing.
+          </p>
+          <p>
+            <strong>Phone and tablet agree.</strong> Create a free account and your sessions, squad and boards
+            follow you to any device you sign in on. You can also use the app with no account at all.
+          </p>
+          <p>
+            <strong>A first name and a shirt number.</strong> That is all Pitchside ever keeps about a player.
+            No surnames, no dates of birth, no photos. <a href="/pitchside/privacy/">Read the privacy policy</a>.
+          </p>
+        </div>
+      </section>
+
+      <section class="closing">
+        <h2>Try it at your next session</h2>
+        <p>
+          Pitchside is in beta. The drill library is still to be checked by a qualified coach before the full
+          release, and your feedback decides what gets built next.
+        </p>
+        <span class="button is-waiting" aria-disabled="true">Beta opening soon</span>
+      </section>
+    </main>
+    <footer class="site-footer">
+  <p>Pitchside is made for grassroots football coaches. &copy; 2026 IM Media Digital Services Ltd</p>
+  <nav aria-label="Legal and help">
+    <a href="/pitchside/support/">Support</a>
+    <a href="/pitchside/privacy/">Privacy policy</a>
+    <a href="/pitchside/terms/">Terms of use</a>
+  </nav>
+</footer>
+
+    <script src="/pitchside/assets/drill-data.js" defer></script>
+    <script src="/pitchside/assets/drill.js" defer></script>
+  </body>
+</html>
